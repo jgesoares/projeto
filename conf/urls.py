@@ -12,9 +12,6 @@ urlpatterns = [                                                                 
     path('entrada/', include('entrada.urls', namespace='entrada')),                                     #produtos = encaminhará os enereços que começa com /produto/ -> produto/urls.py
     path('admin/', admin.site.urls),
                                                                                                                                             #admin = ao acessar /admin/ -> encaminha paara as rotas do painel administrativo
-    path('login/', auth_views.LoginView.as_view(
-        template_name='login.html'), name='login'),
-
-    path('logout/', auth_views.LogoutView.as_view(),
-        name='logout'),
+    path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(),name='logout'),
 ]

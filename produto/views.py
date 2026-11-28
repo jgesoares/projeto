@@ -1,7 +1,9 @@
-from django.shortcuts import render, redirect                                     #render: abre uma página HTML e envia dados para ela, redirect: redireciona o usuário para outra rota
-from .models import Produtos                                                      #Produtos: permite consultar, editar e excluir produtos
+from django.shortcuts import render, redirect                    #render: abre uma página HTML e envia dados para ela, redirect: redireciona o usuário para outra rota
+from .models import Produtos                                               
+from django.contrib.auth.decorators import login_required                                   
 from .forms import ProdutoForm                                                    #ProdutoForm: utiliza o formulário que você criou em forms.py
 
+@login_required
 def list_produto(request):
     produtos = Produtos.objects.all()
     template_name = 'list_produto.html'
@@ -10,6 +12,7 @@ def list_produto(request):
     }
     return render(request, template_name, context)
 
+@login_required
 def new_produto(request):
     if request.method == 'POST':
         form = ProdutoForm(request.POST)
@@ -23,6 +26,7 @@ def new_produto(request):
         }
         return render(request, template_name, context)
 
+@login_required
 def update_produto(request, pk):
     produto = Produtos.objects.get(pk=pk)                                         #busca um produto específico pelo seu identificador (pk)
     if request.method == 'POST':
@@ -38,6 +42,7 @@ def update_produto(request, pk):
         }
         return render(request, template_name, context)
 
+@login_required
 def delete_produto(request, pk):            
     produto = Produtos.objects.get(pk=pk)                                         #Busca o produto pelo identificador
     produto.delete()

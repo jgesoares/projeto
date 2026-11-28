@@ -31,35 +31,44 @@
                 </div>
                 <div id="menuMobile" class="navbar-menu">
                 <div class="navbar-start">
-                    <a 
-                    class="navbar-item" 
-                    href="{% url 'entrada:list_entrada' %}">
-                    Entrada
-                    </a>
+                    {% if user.is_authenticated %}
+                        <a class="navbar-item" 
+                            href="{% url 'entrada:list_entrada' %}">
+                            Entrada
+                        </a>
 
-                    <a 
-                    class="navbar-item"
-                    href="{% url 'produto:list_produto' %}">
-                    Produto
-                    </a>
+                        <a class="navbar-item"
+                            href="{% url 'produto:list_produto' %}">
+                            Produto
+                        </a>
 
-                    <a class="navbar-item">
-                    Saída
-                    </a>
+                        <a class="navbar-item">
+                            Saída
+                        </a>
+                    {% endif %}
 
                 </div>
                 <div class="navbar-end">
                     <div class="navbar-item">
                     <div class="buttons">
-                        <a class="button is-light">
-                        Login
-                        </a>
-                        <a class="button is-danger">
-                        Logout
-                        </a>
+                        
+                        {% if user.is_authenticated %}
+
+                            <span class="mr-3">Olá, {{ user.username }}</span>
+
+                            <form method="post" action="{% url 'logout' %}"> 
+                                {% csrf_token %}
+
+                                <button class="button is-danger" type="submit">Logout</button>
+                            
+                            </form>
+                        
+                        {% else %}
+                            
+                            <a class="button is-light" href="{% url 'login' %}">Login</a>
+                        
+                        {% endif %}
                     </div>
-                    </div>
-                </div>
                 </div>
             </nav>
             
