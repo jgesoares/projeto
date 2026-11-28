@@ -1,0 +1,31 @@
+    {% extends 'base.html' %}                                                             <!-- herança -->
+
+    {% block product %}                                                                   <!-- define o conteúdo que será colocado no bloco -->
+        <p>Produto</p>
+        <a href="{% url 'produto:new_produto' %}">Novo</a>                                <!-- Link para cadastrar -->
+        <table>                                                                           <!-- cria tabela -->
+            <thead>                                                                       <!-- cabeçalho -->
+                <tr>                                                                      <!-- cria linha -->
+                    <th>Id</th>                                                           <!-- representa um cabeçalho -->
+                    <th>Produto</th>
+                    <th>Cor</th>
+                    <th>Preço</th>
+                    <th>Quantidade</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for produto in produtos %}
+            <tr>
+                <th>{{ produto.id }}</th>
+                <td>{{ produto.produto }}</td>                                            <!-- representa uma célula de dados -->
+                <td>{{ produto.cor }}</td>
+                <td>{{ produto.preco }}</td>
+                <td>{{ produto.quantidade }}</td>
+                <td><a href="{% url 'produto:update_produto' produto.id%}">alterar</a></td>         <!-- link para alterar -->
+                <td><a href="{% url 'produto:delete_produto' produto.id%}">deletar</a></td>         <!-- link para deletar -->
+            </tr>
+        {% endfor %}
+            </tbody>
+        </table>
+{% endblock %}

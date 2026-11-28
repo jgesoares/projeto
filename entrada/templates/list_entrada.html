@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block product %}
+      <h1 class="title">
+        Cadastro de Entrada no Estoque
+      </h1>
+
+      <!-- PESQUISA -->
+      <div class="columns">
+        <div class="column is-10">
+          <div class="field">
+            <div class="control">
+
+              <input
+                class="input"
+                type="text"
+                placeholder="Pesquisar cliente...">
+
+            </div>
+          </div>
+        </div>
+
+        <div class="column is-2">
+          <button class="button is-info is-fullwidth">
+            Pesquisar
+          </button>
+        </div>
+      </div>
+
+        <!-- BOTÃO NOVO -->
+        <div class="mb-4">
+            <a 
+            class="button is-success" 
+            href="{% url 'entrada:new_entrada'%}">
+
+            + Novo
+            </a>
+        </div>
+        
+<!-- TABELA -->
+<div class="table-container">
+    <table class="table is-striped is-hoverable is-fullwidth">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Produto</th>
+                <th>Preço</th>
+                <th>Quantidade</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entrada in entradas %}
+            <tr>
+                <td>{{ entrada.id }}</td>
+                <td>{{ entrada.produto.nome }}</td>
+                <td>{{ entrada.preco }}</td>
+                <td>{{ entrada.quantidade }}</td>
+                <td>
+                    <a class="button is-small is-warning" href="{% url 'entrada:update_entrada' entrada.id %}">Editar</a>
+                    <a class="button is-small is-danger" href="{% url 'entrada:delete_entrada' entrada.id %}">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

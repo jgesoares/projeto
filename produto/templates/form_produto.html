@@ -1,0 +1,11 @@
+{% extends 'base.html' %}                               <!-- herda o base.html -->
+{% block product %}
+
+    <p>Formulário de produto</p>
+    <form method="POST">                                <!-- os dados preenchidos serão enviados ao servidor -->
+        {% csrf_token %}                                <!-- adiciona um token de segurança -->
+        {{ form.as_p }}                                 <!-- exibir os campos do objeto 'arquivo form' em html -->
+        <button type="submit">salvar</button>  
+    </form>
+    
+{% endblock %}
