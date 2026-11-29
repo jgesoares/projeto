@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block product %}
+    <h1 class='title'>Nova Saída</h1>
+    {% comment %} determina que os dados preenchidos no formulário seja enviado através de uma requisição POST {% endcomment %}
+    <form method='post'>
+        {% csrf_token %}
+        {{ form.as_p }}        {% comment %} renderiza automaticamente os campos do formspy {% endcomment %}                             
+
+        <div class='button mt-4'>
+            <button type='submit' class='button is-primary'>
+                Salvar
+            </button>
+
+            <a class='button is-light'
+                href='{% url "saida:list_saida" %}'>
+                Cancelar
+            </a>
+        </div>
+    </form>
+{% endblock product %}

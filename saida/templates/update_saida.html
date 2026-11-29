@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block product %}
+    <h1 class='title'>Editar Saída</h1>
+
+    <form method='post'>
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class='buttons mt-4'>
+
+            <button type='submit' class='button is-warning'>
+                Atualizar
+            </button>
+            <a class='button is-light'
+                href='{% url "saida:list_saida" %}'>
+                Cancelar
+            </a>
+    
+        </div>
+    </form>
+{% endblock product %}

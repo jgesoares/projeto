@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block product %}
+    <h1 class=title>Excluir Saída</h1>
+
+    <p class='mb-4'>
+        Deseja realmente excluir esta saída?
+    </p>
+
+    <p>Produto: {{ saida.produto }}</p>
+    <p>Quantidade: {{ saida.quantidade }}</p>
+
+    <form method='post'>
+        {% csrf_token %}
+
+        <div class='buttons mt-4'>
+
+            <button type='submit' class='button is-danger'>
+                Excluir
+            </button>
+
+            <a class='button is-light'
+                href='{% url "saida:list_saida" %}'>
+                Cancelar
+            </a>
+        </div>
+    </form>
+{% endblock product %}

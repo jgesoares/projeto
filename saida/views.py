@@ -25,7 +25,7 @@ def new_saida(request):
 
                 atualizados = Produtos.objects.filter(
                     pk = saida.produto_id,                                          #produto selecionado
-                    quantidade_gte=saida.quatidade                                  #maior ou igual a quantidade solicitada                      #o bloco verifica a quantidade atual disponivel
+                    quantidade__gte=saida.quantidade                                  #maior ou igual a quantidade solicitada                      #o bloco verifica a quantidade atual disponivel
                 ).update(
                     quantidade=F('quantidade') - saida.quantidade                   #desconta do estoque o 'F()' permite que use a quantidade atual vinda do banco de dados
                 )
@@ -38,12 +38,12 @@ def new_saida(request):
                 else:
                     saida.save()
                     return redirect('saida:list_saida') #redirecionamento
-        else:
-            form = SaidaForm()
+    else:
+        form = SaidaForm()
 
-        return render(request, 'new_saida.html', {
-            'form':form
-        })
+    return render(request, 'new_saida.html', {
+        'form':form
+    })
 
 @login_required
 def update_saida(request, pk):
@@ -67,7 +67,7 @@ def update_saida(request, pk):
 
                 atualizados = Produtos.objects.filter(      #descontando a nova quantidade, verifica a qtd no estoque e realiza o desconto
                     pk=nova_saida.produto_id,
-                    quantidade_gte=nova_saida.quantidade
+                    quantidade__gte=nova_saida.quantidade
                 ).update(
                     quantidade=F('quantidade') - nova_saida.quantidade
                 )
@@ -82,12 +82,12 @@ def update_saida(request, pk):
                 else:
                     nova_saida.save()
                     return redirect('saida:list_saida')
-        else:
-            form = SaidaForm(instance=saida)
+    else:
+        form = SaidaForm(instance=saida)
 
-        return render(request, 'update_saida.html', {
-            'form': form
-        })
+    return render(request, 'update_saida.html', {
+        'form': form
+    })
 
 @login_required
 def delete_saida(request, pk):
@@ -98,9 +98,9 @@ def delete_saida(request, pk):
                 Produtos.objects.filter(                            #localiza o produto, recupera a quantidade e soma, no final atualiza o estoque
                     pk=saida.produto_id
                 ).update(
-                    quantidade=F('quatidade') + saida.quantidade
+                    quantidade=F('quantidade') + saida.quantidade
                 )
-                saida.delete                                        #exclui saída
+                saida.delete()                                        #exclui saída
 
             return redirect('saida:list_saida')
     return render(request, 'delete_saida.html', {                   #confirmação

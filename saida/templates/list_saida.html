@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block product %}
+
+    <h1 class='title'>Saída de Produtos</h1>
+
+    <a class='button is-primary mb-4'
+        href='{% url "saida:new_saida" %}'>
+        Nova Saida
+    </a>
+
+    <table class='table is-fullwidth is-striped'>
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Preço</th>
+                <th>Quantidade</th>
+                <th>Data</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for saida in saidas %}
+                <tr>
+                    <td>{{ saida.produto }}</td>                    
+                    <td>R$ {{ saida.preco|floatformat:2 }}</td>     
+                    <td>{{ saida.quantidade }}</td>                 
+                    <td>{{ saida.criado|date:'d/m/Y' }}</td>        
+                    <td>
+                        <a class='button is-warning is-small'
+                            href='{% url "saida:update_saida" saida.pk %}'>
+                            Editar
+                        </a>
+                        <a class='button is-danger is-small'
+                            href='{% url "saida:delete_saida" saida.pk %}'>
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan='5'>
+                        Nenhuma saída cadastrada.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
