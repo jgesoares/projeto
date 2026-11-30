@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block product %}
+
+<h1 class='title'>Excluir Entrada</h1>
+
+{% if erro %}
+    <div class='notification is-danger'>
+        {{ erro }}
+    </div>
+{% endif %}
+
+<p>Deseja realmente excluir esta entrada?</p>
+
+<p><strong>Produto:</strong> {{ entrada.produto }}</p>
+<p><strong>Quantidade:</strong> {{ entrada.quantidade }}</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="buttons mt-4">
+        <button type="submit" class="button is-danger">
+            Excluir
+        </button>
+
+        <a href="{% url 'entrada:list_entrada' %}"
+           class="button is-light">
+            Cancelar
+        </a>
+    </div>
+</form>
+{% endblock product %}

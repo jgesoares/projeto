@@ -2,109 +2,104 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .models import Saidas
 from .forms import SaidaForm
-from produto.models import Produtos
-from django.db import transaction
-from django.db.models import F
+
 
 @login_required
 def list_saida(request):
     saidas = Saidas.objects.all()
+    template_name = 'list_saida.html'
+    context = {'saidas': saidas}
 
-    return render(request, 'list_saida.html', {
-        'saidas': saidas
-    })
+    return render(request, template_name, context)
+
 
 @login_required
 def new_saida(request):
     if request.method == 'POST':
         form = SaidaForm(request.POST)
-
         if form.is_valid():
-            with transaction.atomic():
-                saida = form.save(commit=False)                                     #cria objeto saida, verifica se tem estoque suficiente antes de registrar a saída
+            result = form.save(commit=False)
 
-                atualizados = Produtos.objects.filter(
-                    pk = saida.produto_id,                                          #produto selecionado
-                    quantidade__gte=saida.quantidade                                  #maior ou igual a quantidade solicitada                      #o bloco verifica a quantidade atual disponivel
-                ).update(
-                    quantidade=F('quantidade') - saida.quantidade                   #desconta do estoque o 'F()' permite que use a quantidade atual vinda do banco de dados
+            #verifica se existe estoque suficiente
+            if result.quantidade > result.produto.quantidade:
+                form.add_error(
+                    'quantidade',
+                    'Estoque insuficiente.'
                 )
+            else:
+                #desconta a quantidade do estoque
+                result.produto.quantidade = result.produto.quantidade - result.quantidade
 
-                if atualizados == 0:                                                #bloco de verificação da operação, caso contrário exibe o add_error
-                    form.add_error(
-                        'quantidade',
-                        'Estoque insuficiente.'
-                    )
-                else:
-                    saida.save()
-                    return redirect('saida:list_saida') #redirecionamento
+                result.produto.save()
+                result.save()
+                return redirect('saida:list_saida')
     else:
         form = SaidaForm()
 
-    return render(request, 'new_saida.html', {
-        'form':form
-    })
+    template_name = 'new_saida.html'
+    context = {'form': form}
+    return render(request, template_name, context)
+
 
 @login_required
 def update_saida(request, pk):
-    saida = get_object_or_404(Saidas, pk=pk)                #busca a saída pela pk, caso contrário 404
+    saida = get_object_or_404(Saidas, pk=pk)
+    #guarda as informações anteriores da saida
+    produto_anterior = saida.produto
+    quantidade_anterior = saida.quantidade
 
     if request.method == 'POST':
-        produto_anterior = saida.produto_id                 #guarda as informções que precisamos, qtd e o produto
-        quantidade_anterior = saida.quantidade
-
-        form = SaidaForm(request.POST, instance=saida)      #informa ao django que iremos editar
-
+        form = SaidaForm(request.POST, instance=saida)
         if form.is_valid():
-            with transaction.atomic():
-                nova_saida = form.save(commit=False)
+            result = form.save(commit=False)
 
-                Produtos.objects.filter(                    #devolve ao estoque a quantidade que foi retirada anteriormente
-                    pk=produto_anterior
-                ).update(
-                    quantidade=F('quantidade') + quantidade_anterior
+            quantidade_disponivel = result.produto.quantidade
+
+            #verifica se continua sendo o mesmo produto
+            if produto_anterior.pk == result.produto.pk:
+                quantidade_disponivel += quantidade_anterior
+
+            #verifica se existe estoque suficiente
+            if result.quantidade > quantidade_disponivel:
+                form.add_error(
+                    'quantidade',
+                    'Estoque insuficiente.'
                 )
-
-                atualizados = Produtos.objects.filter(      #descontando a nova quantidade, verifica a qtd no estoque e realiza o desconto
-                    pk=nova_saida.produto_id,
-                    quantidade__gte=nova_saida.quantidade
-                ).update(
-                    quantidade=F('quantidade') - nova_saida.quantidade
-                )
-
-                if atualizados == 0:
-                    transaction.set_rollback(True)          #desfazer caso a nova saida não tenha estoque suficiente, devolve o estoque como estava antes
-
-                    form.add_error(
-                        'quantidade',
-                        'Estoque insuficiente.'
-                    )
+            else:
+                if produto_anterior.pk == result.produto.pk:
+                    result.produto.quantidade = quantidade_disponivel - result.quantidade
                 else:
-                    nova_saida.save()
-                    return redirect('saida:list_saida')
+                    #devolve a quantidade ao produto anterior
+                    produto_anterior.quantidade += quantidade_anterior
+                    produto_anterior.save()
+
+                    #desconta a quantidade do novo produto
+                    result.produto.quantidade -= result.quantidade
+
+                result.produto.save()
+                result.save()
+                return redirect('saida:list_saida')
     else:
         form = SaidaForm(instance=saida)
 
-    return render(request, 'update_saida.html', {
-        'form': form
-    })
+    template_name = 'update_saida.html'
+    context = {'form': form}
+    return render(request, template_name, context)
+
 
 @login_required
 def delete_saida(request, pk):
-    saida = get_object_or_404(Saidas, pk=pk)                       #busca a saída que será excluida
+    saida = get_object_or_404(Saidas, pk=pk)
 
-    if request.method == 'POST':                                    #verifica requisição
-            with transaction.atomic():
-                Produtos.objects.filter(                            #localiza o produto, recupera a quantidade e soma, no final atualiza o estoque
-                    pk=saida.produto_id
-                ).update(
-                    quantidade=F('quantidade') + saida.quantidade
-                )
-                saida.delete()                                        #exclui saída
+    if request.method == 'POST':
 
-            return redirect('saida:list_saida')
-    return render(request, 'delete_saida.html', {                   #confirmação
-        'saida':saida
-    })
+        #devolve a quantidade ao estoque
+        saida.produto.quantidade = saida.produto.quantidade + saida.quantidade
 
-# Create your views here.
+        saida.produto.save()
+        saida.delete()
+        return redirect('saida:list_saida')
+
+    template_name = 'delete_saida.html'
+    context = {'saida': saida}
+    return render(request, template_name, context)

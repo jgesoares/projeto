@@ -22,31 +22,68 @@ def new_entrada(request):
             result.save()
             return redirect('entrada:list_entrada')
     else:
-        template_name = 'form_entrada.html'
-        context = {'form': EntradaForm()}
-        return render(request, template_name, context)
+        form = EntradaForm()
+    template_name = 'form_entrada.html'
+    context = {'form': form}
+    return render(request, template_name, context)
 
 @login_required    
 def update_entrada(request, pk):
-    entrada = Entradas.objects.get(id=pk)
-    quantidade = entrada.quantidade
+    entrada = Entradas.objects.get(id=pk)       #busca a entrada para ser editada
+    produto_anterior = entrada.produto
+    quantidade_anterior = entrada.quantidade            #guardadar o produto e a quantidade
+
     if request.method == 'POST':
-        form = EntradaForm(request.POST, instance=entrada)
+        form = EntradaForm(request.POST, instance=entrada)          #preenchendo o form com as novas entradas
         if form.is_valid():
-            result = form.save(commit=False)
-            result.produto.quantidade = result.produto.quantidade - quantidade + result.quantidade
-            result.produto.save()
-            result.save()
-            return redirect('entrada:list_entrada')
+            result = form.save(commit=False)                    #objeto sem salvar
+
+            if produto_anterior.pk == result.produto.pk:        #verifica se o produto é o mesmo
+                quantidade = result.produto.quantidade - quantidade_anterior + result.quantidade        #retira a quantidade antiga e acrescenta a nova
+
+                if quantidade < 0:      #impede que o estoque negative
+                    form.add_error('quantidade', 'Estoque insuficiente.')
+
+                else:
+                    result.produto.quantidade = quantidade          #atualiza e salva a entrada
+                    result.produto.save()
+                    result.save()
+                    return redirect('entrada:list_entrada')
+            else:
+                if produto_anterior.quantidade < quantidade_anterior:                       #verifica produto anterior
+                    form.add_error('produto', 'Estoque insuficiênte no produto anterior.')
+                else:
+                    produto_anterior.quantidade -= quantidade_anterior                      #retira qtd produto anterior
+                    produto_anterior.save()
+
+                    result.produto.quantidade += result.quantidade                          #acrescenta ao novo produto
+                    result.produto.save()
+                    result.save()
+                    return redirect('entrada:list_entrada')
     else:
-        template_name = 'form_entrada.html'
-        context = {'form': EntradaForm(instance=entrada)}
-        return render(request, template_name, context)
+        form = EntradaForm(instance=entrada)
+
+    template_name = 'form_entrada.html'                                       #rederizando
+    context = {'form': form}
+    return render(request, template_name, context)
 
 @login_required
 def delete_entrada(request, pk):
-    entrada = Entradas.objects.get(pk=pk)
-    entrada.produto.quantidade = entrada.produto.quantidade - entrada.quantidade
-    entrada.produto.save()
-    entrada.delete()
-    return redirect('entrada:list_entrada')
+    entrada = Entradas.objects.get(pk=pk)       #identificando a entrada
+
+    if request.method == 'POST':
+        if entrada.produto.quantidade < entrada.quantidade: #verifica estoque suficiente
+            erro = 'Não é possível excluir. Estoque insuficiente.'
+
+            return render(request, 'delete_entrada.html', {
+                'entrada': entrada,
+                'erro': erro
+            })
+        entrada.produto.quantidade -= entrada.quantidade            #retira do estoque a qtd da entrada
+        entrada.produto.save()
+        entrada.delete()
+        return redirect('entrada:list_entrada')
+
+    template_name = 'delete_entrada.html'
+    context = {'entrada': entrada}
+    return render(request, template_name, context)
