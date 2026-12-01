@@ -1,10 +1,9 @@
 from django.contrib import admin                                                                        #importa painel administrativo, para manusear dados do sistema
-
 from django.urls import path, include                                                                   #importa o path: criar rota 'associa um endereço a uma função ou página' | Include: permite incluir as rotas definidas em outro arquivo.
-
 from core.views import index                                                                            #importa função index | core -> views.py | Responsável por definir a resposta da página inicial
-
-from django.contrib.auth import views as auth_views 
+from django.contrib.auth import views as auth_views
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [                                                                                         #lista que reúne as rotas do projeto   
     path('', index, name='index'),                                                                      #index = página inicial
@@ -16,3 +15,9 @@ urlpatterns = [                                                                 
     path('logout/', auth_views.LogoutView.as_view(),name='logout'),
     path('saida/', include('saida.urls')),
 ]
+
+if settings.DEBUG:                                  #acessa o settings / verifica se tá no modo de desenvolvimento
+    urlpatterns += static(                          #cria as rotas mídia
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT           #arquivos armazenados fisicamente
+    )

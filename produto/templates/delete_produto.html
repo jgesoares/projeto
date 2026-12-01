@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block product %}
+    <section class='section'>
+        <div class='container'>
+            <h1 class='title is-3'>Ecluir veículo</h1>
+
+            {% if erro %}
+                <div class='notification is-danger'>
+                    {{ erro }}
+                </div>
+            {% endif %}
+
+            <p>Deseja excluir {{ produto.produto }}?</p>
+
+            <form method='POST' class='mt-4'>
+                {% csrf_token %}
+
+                <button type='submit' class='button is-danger'>
+                    Excluir
+                </button>
+
+                <a href='{% url "produto:list_produto" %}'
+                   class='button is-light'>Cancelar</a>
+            </form>
+        </div>
+    </section>
+
+{% endblock product %}

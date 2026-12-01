@@ -1,26 +1,88 @@
     {% extends 'base.html' %}                                                           <!-- herança de base.html -->
 
-    {% block product %}                                                                
-        <h1 class="title is-1">Aplicação estoqueWeb</h1>
+    {% block product %}
+        <section class='section'>
+            <div class='container'>
+                <h1 class='title is-2'>Dashboard</h1>
+                <p class='subtitle is-5'>
+                    Gerenciamento de estoque de veículos
+                </p>
 
-        <div class="card">
-            <div class="card-content">
-                <div class="content">
+                <div class='columns is-multiline'>
 
-                    Praesent sapien massa, convallis a pellentesque nec,
-                    egestas non nisi. Praesent sapien massa, convallis a
-                    pellentesque nec, egestas non nisi. Sed porttitor lectus nibh.
-                    Vivamus magna justo, lacinia eget consectetur sed, convallis
-                    at tellus. Proin eget to rtor risus. Vivamus suscipit tortor
-                    eget felis porttitor volutpat. Nulla porttitor accumsan
-                    tincidunt. Nulla porttitor accumsan tincidunt. Vestibulum ante
-                    ipsum primis in faucibus orci luctus et ultrices posuere
-                    cubilia Curae; Donec velit neque, auctor sit ametaliquam vel,
-                    ullamcorper sit amet ligula. Praesent sapien massa, convallis
-                    a pellentesque nec, egestas non nisi.
+                    <div class='column is-3'>
+                        <div class='card'>
+                            <div class='card-content'>
+                                <p class='heading'>Veículos em estoque</p>
+                                <p class='title is-3'>{{ total_veiculos }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class='column is-3'>
+                        <div class='card'>
+                            <div class='card-content'>
+                                <p class='heading'>Total de entradas</p>
+                                <p class='title is-3 has-text-success'>{{ total_entradas }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class='column is-3'>
+                        <div class='card'>
+                            <div class='card-content'>
+                                <p class='heading'>Total de saídas</p>
+                                <p class='title is-3 has-text-danger'>{{ total_saidas }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class='column is-3'>
+                        <div class='card'>
+                            <div class='card-content'>
+                                <p class='heading'>Valor do estoque</p>
+                                <p class='title is-4'>R${{ valor_estoque|floatformat:2 }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h2 class='title is-3 mt-5'>Veículos cadastrados</h2>
+                <div class='columns is-multiline'>
+                    {% for produto in produtos %}
+                        <div class='column is-4'>
+                            <div class='card'>
+                                <div class='card-image'>
+                                    {% if produto.imagem %}
+                                        <figure class='image is-16by9'>
+                                            <img src='{{ produto.imagem.url }}'
+                                                 alt='{{ produto.produto }}'>
+                                        </figure>
+                                    {% endif %}
+                                </div>
+
+                                <div class='card-content'>
+                                    <p class='title is-4'>{{ produto.marca }} {{ produto.produto }}</p>
+
+                                    <p class='subtitle is-6'>{{ produto.ano }} {{ produto.cor }}</p>
+
+                                    <p>Câmbio: {{ produto.cambio }}</p>
+                                    <p>Combustível: {{ produto.combustivel }}</p>
+
+                                    <p class='title is-5 mt-4'>R$ {{ produto.preco|floatformat:2 }}</p>
+
+                                    <p>Estoque: {{ produto.quantidade }} unidades</p>
+                                </div>
+
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p>Nenhum veículo cadastrado.</p>
+                    {% endfor %}
 
                 </div>
             </div>
-        </div>
+        </section>
 
-    {% endblock %}
+{% endblock %}

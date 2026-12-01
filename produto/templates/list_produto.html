@@ -1,26 +1,59 @@
     {% extends 'base.html' %}                                                             <!-- herança -->
 
     {% block product %}                                                                   <!-- define o conteúdo que será colocado no bloco -->
-        <p>Produto</p>
-        <a href="{% url 'produto:new_produto' %}">Novo</a>                                <!-- Link para cadastrar -->
+        <p>Estoque de veículos</p>                            <!-- Link para cadastrar -->
+        <div class="buttons mb-4">
+
+            <a href="{% url 'produto:new_produto' %}"
+            class="button is-primary">
+                + Novo veículo
+            </a>
+
+            <a href="{% url 'produto:new_cor' %}"
+            class="button is-info is-light">
+                + Nova cor
+            </a>
+
+        </div>
         <table>                                                                           <!-- cria tabela -->
             <thead>                                                                       <!-- cabeçalho -->
                 <tr>                                                                      <!-- cria linha -->
                     <th>Id</th>                                                           <!-- representa um cabeçalho -->
-                    <th>Produto</th>
+                    <th>Imagem</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Ano</th>
                     <th>Cor</th>
+                    <th>Câmbio</th>
+                    <th>Combustível</th>
                     <th>Preço</th>
                     <th>Quantidade</th>
-                    <th></th>
+                    <th colspan="2">Ações</th>
                 </tr>
             </thead>
+
             <tbody>
             {% for produto in produtos %}
             <tr>
                 <th>{{ produto.id }}</th>
-                <td>{{ produto.produto }}</td>                                            <!-- representa uma célula de dados -->
+
+                <td>
+                    {% if produto.imagem %}
+                        <img src="{{ produto.imagem.url }}"                       
+                             alt="{{ produto.produto }}"
+                             width="120">
+                    {% else %}
+                        Sem imagem
+                    {% endif %}
+
+                </td>
+                <td>{{ produto.marca }}</td>
+                <td>{{ produto.produto }}</td>
+                <td>{{ produto.ano }}</td>                                            <!-- representa uma célula de dados -->
                 <td>{{ produto.cor }}</td>
-                <td>{{ produto.preco }}</td>
+                <td>{{ produto.cambio }}</td>
+                <td>{{ produto.combustivel }}</td>
+                <td>{{ produto.preco|floatformat:2 }}</td>
                 <td>{{ produto.quantidade }}</td>
                 <td><a href="{% url 'produto:update_produto' produto.id%}">alterar</a></td>         <!-- link para alterar -->
                 <td><a href="{% url 'produto:delete_produto' produto.id%}">deletar</a></td>         <!-- link para deletar -->
