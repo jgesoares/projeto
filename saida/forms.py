@@ -1,7 +1,16 @@
 from django import forms
 from .models import Saidas
+from produto.models import Produtos
 
 class SaidaForm(forms.ModelForm):
+    def __init__(self, *args, usuario=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if usuario is not None:
+            self.fields['produto'].queryset = Produtos.objects.filter(usuario=usuario)          #RESTRINGINDO
+        else:
+            self.fields['produto'].queryset = Produtos.objects.none()
+
     quantidade = forms.IntegerField(
             min_value=1,
             widget=forms.NumberInput(

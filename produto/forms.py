@@ -3,6 +3,11 @@ from .models import Produtos, Cores
 from django import forms
 
 class ProdutoForm(ModelForm):                       #cria um formulário chamado ProdutoForm e herda as funções de ModelForm
+    def __init__(self, *args, usuario=None, **kwargs):          #retringe para o usuário
+        super().__init__(*args, **kwargs)
+
+        self.fields['cor'].queryset = Cores.objects.filter(usuario=usuario) if usuario is not None else Cores.objects.none()
+
     class Meta:
         model = Produtos                            #informa de qual modelo o formulário será criado
         fields = [

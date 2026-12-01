@@ -1,11 +1,11 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Entradas
 from .forms import EntradaForm
 from django.contrib.auth.decorators import login_required                                   
 
 @login_required
 def list_entrada(request):
-    entradas = Entradas.objects.all()
+    entradas = Entradas.objects.filter(produto__usuario=request.user)
     template_name = 'list_entrada.html'
     context = {'entradas': entradas,}
     return render(request, template_name, context)
@@ -13,7 +13,7 @@ def list_entrada(request):
 @login_required
 def new_entrada(request):
     if request.method == 'POST':
-        form = EntradaForm(request.POST)
+        form = EntradaForm(request.POST, usuario=request.user)
         if form.is_valid():
             result = form.save(commit=False)
             result.produto.quantidade = result.produto.quantidade + result.quantidade
@@ -22,19 +22,23 @@ def new_entrada(request):
             result.save()
             return redirect('entrada:list_entrada')
     else:
-        form = EntradaForm()
+        form = EntradaForm(usuario=request.user)
     template_name = 'form_entrada.html'
     context = {'form': form}
     return render(request, template_name, context)
 
 @login_required    
 def update_entrada(request, pk):
-    entrada = Entradas.objects.get(id=pk)       #busca a entrada para ser editada
+    entrada = get_object_or_404(
+    Entradas,
+    pk=pk,
+    produto__usuario=request.user
+    )                                                  #busca a entrada para ser editada
     produto_anterior = entrada.produto
     quantidade_anterior = entrada.quantidade            #guardadar o produto e a quantidade
 
     if request.method == 'POST':
-        form = EntradaForm(request.POST, instance=entrada)          #preenchendo o form com as novas entradas
+        form = EntradaForm(request.POST, instance=entrada, usuario=request.user)          #preenchendo o form com as novas entradas
         if form.is_valid():
             result = form.save(commit=False)                    #objeto sem salvar
 
@@ -61,7 +65,7 @@ def update_entrada(request, pk):
                     result.save()
                     return redirect('entrada:list_entrada')
     else:
-        form = EntradaForm(instance=entrada)
+        form = EntradaForm(instance=entrada, usuario=request.user)
 
     template_name = 'form_entrada.html'                                       #rederizando
     context = {'form': form}
@@ -69,7 +73,11 @@ def update_entrada(request, pk):
 
 @login_required
 def delete_entrada(request, pk):
-    entrada = Entradas.objects.get(pk=pk)       #identificando a entrada
+    entrada = get_object_or_404(
+    Entradas,
+    pk=pk,
+    produto__usuario=request.user
+    )                                       #identificando a entrada
 
     if request.method == 'POST':
         if entrada.produto.quantidade < entrada.quantidade: #verifica estoque suficiente

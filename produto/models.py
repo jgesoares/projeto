@@ -1,12 +1,21 @@
 from django.db import models
+from django.contrib.auth.models import User
 
-class Cores(models.Model):                                                                  #classe cores: define um campo de texto curto, 'Cor': rótulo legível
+class Cores(models.Model):
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT,
+    )                                                                  #classe cores: define um campo de texto curto, 'Cor': rótulo legível
     cor = models.CharField('Cor', max_length=200)
 
     def __str__(self):                                                                      #define como objeto será representado em texto
         return self.cor
 
 class Produtos(models.Model):                                                               #cria modelo produtos. 'Apresenta os produtos cadstrados no estoque'
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT,
+    )
     produto = models.CharField('Modelo do veículo', max_length=200)
     cor = models.ForeignKey(Cores, on_delete=models.PROTECT, verbose_name='Cor')            #verbose_name='Cor', define o rótulo apresentado para esse campo | #Django impede a exclusão da cor se estiver associada a algum produto, por causa de on_delete=models.PROTECT
     descricao = models.TextField('Descrição', blank=True)

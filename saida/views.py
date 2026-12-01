@@ -6,7 +6,7 @@ from .forms import SaidaForm
 
 @login_required
 def list_saida(request):
-    saidas = Saidas.objects.all()
+    saidas = Saidas.objects.filter(produto__usuario=request.user)
     template_name = 'list_saida.html'
     context = {'saidas': saidas}
 
@@ -16,25 +16,22 @@ def list_saida(request):
 @login_required
 def new_saida(request):
     if request.method == 'POST':
-        form = SaidaForm(request.POST)
+        form = SaidaForm(request.POST, usuario=request.user)
         if form.is_valid():
             result = form.save(commit=False)
-
-            #verifica se existe estoque suficiente
-            if result.quantidade > result.produto.quantidade:
+            
+            if result.quantidade > result.produto.quantidade:                       #verifica se existe estoque suficiente
                 form.add_error(
                     'quantidade',
                     'Estoque insuficiente.'
                 )
             else:
-                #desconta a quantidade do estoque
-                result.produto.quantidade = result.produto.quantidade - result.quantidade
-
+                result.produto.quantidade = result.produto.quantidade - result.quantidade           #desconta a quantidade do estoque
                 result.produto.save()
                 result.save()
                 return redirect('saida:list_saida')
     else:
-        form = SaidaForm()
+        form = SaidaForm(usuario=request.user)
 
     template_name = 'new_saida.html'
     context = {'form': form}
@@ -43,24 +40,30 @@ def new_saida(request):
 
 @login_required
 def update_saida(request, pk):
-    saida = get_object_or_404(Saidas, pk=pk)
-    #guarda as informações anteriores da saida
-    produto_anterior = saida.produto
+    saida = get_object_or_404(
+        Saidas,
+        pk=pk,
+        produto__usuario=request.user
+    )
+
+
+    
+    produto_anterior = saida.produto                            #guarda as informações antes da saida
     quantidade_anterior = saida.quantidade
 
     if request.method == 'POST':
-        form = SaidaForm(request.POST, instance=saida)
+        form = SaidaForm(request.POST, instance=saida, usuario=request.user)
         if form.is_valid():
             result = form.save(commit=False)
 
             quantidade_disponivel = result.produto.quantidade
 
-            #verifica se continua sendo o mesmo produto
-            if produto_anterior.pk == result.produto.pk:
+            
+            if produto_anterior.pk == result.produto.pk:                    #verifica se continua sendo o mesmo produto
                 quantidade_disponivel += quantidade_anterior
 
-            #verifica se existe estoque suficiente
-            if result.quantidade > quantidade_disponivel:
+            
+            if result.quantidade > quantidade_disponivel:                   #verifica se existe estoque suficiente
                 form.add_error(
                     'quantidade',
                     'Estoque insuficiente.'
@@ -69,18 +72,17 @@ def update_saida(request, pk):
                 if produto_anterior.pk == result.produto.pk:
                     result.produto.quantidade = quantidade_disponivel - result.quantidade
                 else:
-                    #devolve a quantidade ao produto anterior
-                    produto_anterior.quantidade += quantidade_anterior
+                   
+                    produto_anterior.quantidade += quantidade_anterior           #devolve a quantidade ao produto anterior
                     produto_anterior.save()
 
-                    #desconta a quantidade do novo produto
-                    result.produto.quantidade -= result.quantidade
-
+                    
+                    result.produto.quantidade -= result.quantidade              #desconta a quantidade do novo produto
                 result.produto.save()
                 result.save()
                 return redirect('saida:list_saida')
     else:
-        form = SaidaForm(instance=saida)
+        form = SaidaForm(instance=saida, usuario=request.user)
 
     template_name = 'update_saida.html'
     context = {'form': form}
@@ -89,13 +91,14 @@ def update_saida(request, pk):
 
 @login_required
 def delete_saida(request, pk):
-    saida = get_object_or_404(Saidas, pk=pk)
+    saida = get_object_or_404(
+        Saidas,
+        pk=pk,
+        produto__usuario=request.user
+    )
 
     if request.method == 'POST':
-
-        #devolve a quantidade ao estoque
-        saida.produto.quantidade = saida.produto.quantidade + saida.quantidade
-
+        saida.produto.quantidade = saida.produto.quantidade + saida.quantidade          #devolve a quantidade ao estoque
         saida.produto.save()
         saida.delete()
         return redirect('saida:list_saida')

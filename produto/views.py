@@ -1,12 +1,13 @@
-from django.shortcuts import render, redirect                    #render: abre uma página HTML e envia dados para ela, redirect: redireciona o usuário para outra rota
+from django.shortcuts import render, redirect, get_object_or_404                    #render: abre uma página HTML e envia dados para ela, redirect: redireciona o usuário para outra rota
 from .models import Produtos                                               
 from django.contrib.auth.decorators import login_required                                   
 from .forms import ProdutoForm, CorForm                                                   #ProdutoForm: utiliza o formulário que você criou em forms.py
 from django.db.models.deletion import ProtectedError
+from django.http import FileResponse, Http404
 
 @login_required
 def list_produto(request):
-    produtos = Produtos.objects.all()
+    produtos = Produtos.objects.filter(usuario=request.user)
     template_name = 'list_produto.html'
     context = {
         'produtos': produtos,
@@ -16,12 +17,14 @@ def list_produto(request):
 @login_required
 def new_produto(request):
     if request.method == 'POST':
-        form = ProdutoForm(request.POST, request.FILES)
-        if form.is_valid():                                                       #verifica se os dados são válidos
-            form.save()
+        form = ProdutoForm(request.POST, request.FILES, usuario=request.user)
+        if form.is_valid():
+            result = form.save(commit=False)
+            result.usuario = request.user                                                       #verifica se os dados são válidos
+            result.save()
             return redirect('index')                                                  #redireciona para a rota chamada index
     else:
-        form = ProdutoForm()
+        form = ProdutoForm(usuario=request.user)
 
     template_name = 'form_produto.html'
     context = {
@@ -31,14 +34,18 @@ def new_produto(request):
 
 @login_required
 def update_produto(request, pk):
-    produto = Produtos.objects.get(pk=pk)                                         #busca um produto específico pelo seu identificador (pk)
+    produto = get_object_or_404(
+        Produtos,
+        pk=pk,
+        usuario=request.user
+    )                                         #busca um produto específico pelo seu identificador (pk)
     if request.method == 'POST':
-      form = ProdutoForm(request.POST, request.FILES, instance=produto)                          #informa que o formulário deve atualizar aquele produto existente, em vez de criar outro
+      form = ProdutoForm(request.POST, request.FILES, instance=produto, usuario=request.user)                          #informa que o formulário deve atualizar aquele produto existente, em vez de criar outro
       if form.is_valid():
         form.save()
         return redirect('index')
     else:
-        form = ProdutoForm(instance=produto)
+        form = ProdutoForm(instance=produto, usuario=request.user)
 
     template_name = 'form_produto.html'
     context = {
@@ -49,7 +56,11 @@ def update_produto(request, pk):
 
 @login_required
 def delete_produto(request, pk):            
-    produto = Produtos.objects.get(pk=pk)                                         #Busca o produto pelo identificador
+    produto = get_object_or_404(
+        Produtos,
+        pk=pk,
+        usuario=request.user
+    )                                         #Busca o produto pelo identificador
     if request.method == 'POST':
         try:
             produto.delete()
@@ -75,8 +86,10 @@ def new_cor(request):
         form = CorForm(request.POST)
 
         if form.is_valid():
-            form.save()
-            return redirect('produto:new_produto')
+            result = form.save(commit=False)
+            result.usuario = request.user
+            result.save()
+            return redirect('produto:list_produto')
     else:
         form = CorForm()
 
@@ -85,3 +98,18 @@ def new_cor(request):
         'form': form
     }
     return render(request, template_name, context)
+
+@login_required
+def imagem_produto(request, pk):                #cada usuario tem sua imagem
+    produto = get_object_or_404(
+        Produtos,
+        pk=pk,
+        usuario=request.user
+    )
+    if not produto.imagem:
+        raise Http404("Imagem não encontrada.")
+
+    try:
+        return FileResponse(produto.imagem.open('rb'))
+    except FileNotFoundError:
+        raise Http404("Imagem não encontrada.")

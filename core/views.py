@@ -3,12 +3,15 @@ from produto.models import Produtos
 from entrada.models import Entradas
 from saida.models import Saidas
 from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect
+from .forms import CadastroForm
+from django.contrib.auth import login
 
 @login_required
 def index(request):                                                             #cria função index
-    produtos = Produtos.objects.all()
-    entradas = Entradas.objects.all()                                           #lista
-    saidas = Saidas.objects.all()
+    produtos = Produtos.objects.filter(usuario=request.user)
+    entradas = Entradas.objects.filter(produto__usuario=request.user)
+    saidas = Saidas.objects.filter(produto__usuario=request.user)
 
     total_veiculos = sum(p.quantidade for p in produtos)
     total_entradas = sum(e.quantidade for e in entradas)                        #sum() soma as quantidades
@@ -26,3 +29,35 @@ def index(request):                                                             
         'valor_estoque': valor_estoque,
     }
     return render(request, template_name, context)                              #request: requisição recebida, template_name: o HTML que seá carregado, context: os dados que serão enviados ao HTML
+
+def cadastro(request):
+    if request.method == 'POST':
+        form = CadastroForm(request.POST)
+
+        if form.is_valid():
+            usuario = form.save()
+            login(request, usuario)
+            return redirect('index')
+    else:
+        form = CadastroForm()
+    template_name = 'cadastro.html'
+    context = {
+        'form':form
+    }
+    return render(request, template_name, context)
+
+def cadastro(request):
+    if request.method == 'POST':
+        form = CadastroForm(request.POST)
+        if form.is_valid():
+            usuario = form.save()
+            login(request, usuario)
+            return redirect('index')
+    else:
+        form = CadastroForm()
+
+    template_name = 'cadastro.html'
+    context = {
+        'form': form
+    }
+    return render(request, template_name, context)

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block product %}
+
+<section class='section'>
+    <div class='container'>
+        <div class='columns is-centered'>
+            <div class='column is-5'>
+                <div class='box'>
+
+                    <h1 class='title is-3'>Criar conta</h1>
+
+                    <p class='subtitle is-6'>
+                        Cadastre-se no sistema de estoque.
+                    </p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <button type='submit'
+                                class='button is-primary is-fullwidth mt-4'>
+                            Cadastrar
+                        </button>
+
+                    </form>
+
+                    <p class='has-text-centered mt-4'>
+                        Já possui uma conta?
+                        <a href="{% url 'login' %}">Entrar</a>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
