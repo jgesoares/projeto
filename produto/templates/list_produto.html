@@ -39,7 +39,7 @@
 
                 <td>
                     {% if produto.imagem %}
-                        <img src="{{ produto.imagem.url }}"                       
+                        <img src='{% url 'produto:imagem_produto' produto.pk %}'                    
                              alt="{{ produto.produto }}"
                              width="120">
                     {% else %}

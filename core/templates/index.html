@@ -56,8 +56,7 @@
                                 <div class='card-image'>
                                     {% if produto.imagem %}
                                         <figure class='image is-16by9'>
-                                            <img src='{{ produto.imagem.url }}'
-                                                 alt='{{ produto.produto }}'>
+                                            <img src="{% url 'produto:imagem_produto' produto.pk %}">
                                         </figure>
                                     {% endif %}
                                 </div>

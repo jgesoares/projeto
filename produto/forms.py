@@ -20,6 +20,9 @@ class ProdutoForm(ModelForm):                       #cria um formulário chamado
             'descricao',
             'imagem'
             ]    #define quais campos aparecerão no formulário
+        widgets = {
+            'imagem':forms.FileInput()
+        }
 
 class CorForm(ModelForm):
     class Meta:
