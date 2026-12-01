@@ -1,63 +1,59 @@
 {% extends 'base.html' %}
 {% block product %}
-      <h1 class="title">
+      <h1 class="title dashboard-title">
         Cadastro de Entrada no Estoque
       </h1>
 
       <!-- PESQUISA -->
-      <div class="columns">
-        <div class="column is-10">
-          <div class="field">
-            <div class="control">
+        <div class='is-flex is-align-items-center mb-5' style='gap: 1.25rem;'>
 
-              <input
-                class="input"
-                type="text"
-                placeholder="Pesquisar cliente...">
+            <form class='is-flex-grow-1' method='get' action='{% url "entrada:list_entrada" %}'>
+                <div class='field has-addons'>
+                    <div class='control is-expanded'>
+                        <input class='input input-pesquisa'
+                            type='text'
+                            name='pesquisa'
+                            placeholder='Pesquisar por marca ou produto'
+                            value='{{ pesquisa }}'>
+                    </div>
 
-            </div>
-          </div>
-        </div>
-
-        <div class="column is-2">
-          <button class="button is-info is-fullwidth">
-            Pesquisar
-          </button>
-        </div>
-      </div>
-
-        <!-- BOTÃO NOVO -->
-        <div class="mb-4">
-            <a 
-            class="button is-success" 
-            href="{% url 'entrada:new_entrada'%}">
-
-            + Novo
+                    <div class='control'>
+                        <button class='button button-gold' type='submit'>
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+                <!-- BOTÃO DE NOVA ENTRADA -->
+            <a class='button button-gold'
+                href='{% url "entrada:new_entrada" %}'>
+                Nova Entrada
             </a>
+
         </div>
         
 <!-- TABELA -->
-<div class="table-container">
-    <table class="table is-striped is-hoverable is-fullwidth">
+<div class="table-container is-striped is-hoverable is-fullwidth">
+    <table class="table is-striped is-hoverable is-fullwidth table-luxo">
         <thead>
             <tr>
                 <th>Id</th>
                 <th>Produto</th>
                 <th>Preço</th>
                 <th>Quantidade</th>
-                <th></th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
             {% for entrada in entradas %}
             <tr>
                 <td>{{ entrada.id }}</td>
-                <td>{{ entrada.produto.nome }}</td>
-                <td>{{ entrada.preco }}</td>
+                <td>{{ entrada.produto.marca }} {{ entrada.produto.produto }}</td>
+                <td>{{ entrada.preco|floatformat:'2g' }}</td>
                 <td>{{ entrada.quantidade }}</td>
                 <td>
-                    <a class="button is-small is-warning" href="{% url 'entrada:update_entrada' entrada.id %}">Editar</a>
-                    <a class="button is-small is-danger" href="{% url 'entrada:delete_entrada' entrada.id %}">Excluir</a>
+                    <a class="button button-outline is-small" href="{% url 'entrada:update_entrada' entrada.id %}"><i class='bi bi-pencil-fill'></i></a>
+                    <a class="button button-outline is-small is-danger" href="{% url 'entrada:delete_entrada' entrada.id %}"><i class='bi bi-trash-fill'></i></a>
                 </td>
             </tr>
             {% endfor %}

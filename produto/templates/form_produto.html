@@ -1,11 +1,90 @@
-{% extends 'base.html' %}                               <!-- herda o base.html -->
+{% extends 'base.html' %} <!-- herda o base.html -->
+
 {% block product %}
 
-    <p>Formulário de produto</p>
-    <form method="POST" enctype="multipart/form-data">                                <!-- os dados preenchidos serão enviados ao servidor junto com os arquivos -->
-        {% csrf_token %}                                <!-- adiciona um token de segurança -->
-        {{ form.as_p }}                                 <!-- exibir os campos do objeto 'arquivo form' em html -->
-        <button type="submit">salvar</button>  
+    <h1 class='title dashboard-title'>Cadastro de Veículos</h1>
+
+    <p class='texto mb-5'>
+        Preencha os campos abaixo para cadastrar um novo veículo no estoque.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data" class='form-veiculo'> <!-- os dados preenchidos serão enviados ao servidor junto com os arquivos -->
+
+        {% csrf_token %} <!-- adiciona um token de segurança -->
+
+        <div class='columns'>
+            <div class='column'>
+                <label>Marca</label>
+                {{ form.marca }}
+                {{ form.marca.errors }}
+            </div>
+
+            <div class='column'>
+                <label>Modelo</label>
+                {{ form.produto }}
+                {{ form.produto.errors }}
+            </div>
+        </div>
+
+        <div class='columns'>
+            <div class='column'>
+                <label>Ano</label>
+                {{ form.ano }}
+                {{ form.ano.errors }}
+            </div>
+
+            <div class='column'>
+                <label>Cor</label>
+                <div class='select is-fullwidth'>
+                    {{ form.cor }}
+                </div>
+                {{ form.cor.errors }}
+            </div>
+        </div>
+
+        <div class='columns'>
+            <div class='column'>
+                <label>Câmbio</label>
+                {{ form.cambio }}
+                {{ form.cambio.errors }}
+            </div>
+
+            <div class='column'>
+                <label>Combustível</label>
+                {{ form.combustivel }}
+                {{ form.combustivel.errors }}
+            </div>
+        </div>
+
+        <div class='field'>
+            <label>Descrição</label>
+            {{ form.descricao }}
+            {{ form.descricao.errors }}
+        </div>
+
+        <div class='field'>
+            <label>Imagem</label>
+            {{ form.imagem }}
+            {{ form.imagem.errors }}
+        </div>
+
+        {{ form.non_field_errors }} <!-- exibir os erros do objeto 'arquivo form' em html -->
+
+        <div class='is-flex is-justify-content-flex-end mt-5'
+            style='gap: 1rem;'>
+
+            <a class='button button-outline'
+                href='{% url "produto:list_produto" %}'>
+                Cancelar
+            </a>
+
+            <button type="submit" class='button button-gold'>
+                <i class='bi bi-check-lg mr-2'></i>
+                Salvar
+            </button>
+
+        </div>
+
     </form>
-    
+
 {% endblock %}

@@ -8,7 +8,7 @@
             <div class="column is-5">
                 <div class="box">
 
-                    <h1 class="title is-3">Cadastrar cor</h1>
+                    <h1 class="title is-3 dashboard-title">Cadastrar cor</h1>
                     <p class="subtitle is-6">
                         Adicione uma nova cor ao sistema.
                     </p>
@@ -19,12 +19,12 @@
                         {{ form.as_p }}
 
                         <div class="buttons mt-5">
-                            <button type="submit" class="button is-primary">
+                            <button type="submit" class="button is-primary button-gold">
                                 Cadastrar
                             </button>
 
                             <a href="{% url 'produto:list_produto' %}"
-                               class="button is-light">
+                               class="button button-outline">
                                 Cancelar
                             </a>
                         </div>

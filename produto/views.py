@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from .forms import ProdutoForm, CorForm                                                   #ProdutoForm: utiliza o formulário que você criou em forms.py
 from django.db.models.deletion import ProtectedError
 from django.http import FileResponse, Http404
+from django.db.models import Q
 
 @login_required
 def list_produto(request):
@@ -113,3 +114,21 @@ def imagem_produto(request, pk):                #cada usuario tem sua imagem
         return FileResponse(produto.imagem.open('rb'))
     except FileNotFoundError:
         raise Http404("Imagem não encontrada.")
+
+@login_required
+def list_produto(request):
+    produtos = Produtos.objects.filter(usuario=request.user)
+    pesquisa = request.GET.get('pesquisa', '')
+    if pesquisa:
+        produtos = produtos.filter(
+            Q(marca__icontains=pesquisa) |
+            Q(produto__icontains=pesquisa)
+        )
+
+    template_name = 'list_produto.html'
+
+    context = {
+        'produtos': produtos,
+        'pesquisa': pesquisa
+    }
+    return render(request, template_name, context)

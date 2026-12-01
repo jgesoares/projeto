@@ -1,64 +1,114 @@
     {% extends 'base.html' %}                                                             <!-- herança -->
 
-    {% block product %}                                                                   <!-- define o conteúdo que será colocado no bloco -->
-        <p>Estoque de veículos</p>                            <!-- Link para cadastrar -->
-        <div class="buttons mb-4">
+    {% block product %}  
+        <h1 class='title dashboard-title'>Estoque de Veículos</h1>
+        <div class='is-flex is-align-items-center mb-5' style='gap: 1rem;'>
 
-            <a href="{% url 'produto:new_produto' %}"
-            class="button is-primary">
-                + Novo veículo
+            <form class='is-flex-grow-1' method='get' action='{% url "produto:list_produto" %}'>
+                <div class='field has-addons'>
+                    <div class='control is-expanded'>
+                        <input class='input input-pesquisa'
+                            type='text'
+                            name='pesquisa'
+                            placeholder='Pesquisar por marca ou modelo'
+                            value='{{ pesquisa }}'>
+                    </div>
+
+                    <div class='control'>
+                        <button class='button button-gold' type='submit'>
+                            <i class='bi bi-search'></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <a class='button button-gold'
+                href='{% url "produto:new_produto" %}'>
+                <i class='bi bi-plus-lg mr-2'></i>
+                Novo Veículo
             </a>
 
-            <a href="{% url 'produto:new_cor' %}"
-            class="button is-info is-light">
-                + Nova cor
+            <a class='button button-outline'
+                href='{% url "produto:new_cor" %}'>
+                <i class='bi bi-palette mr-2'></i>
+                Nova Cor
             </a>
 
-        </div>
-        <table>                                                                           <!-- cria tabela -->
-            <thead>                                                                       <!-- cabeçalho -->
-                <tr>                                                                      <!-- cria linha -->
-                    <th>Id</th>                                                           <!-- representa um cabeçalho -->
-                    <th>Imagem</th>
-                    <th>Marca</th>
-                    <th>Modelo</th>
-                    <th>Ano</th>
-                    <th>Cor</th>
-                    <th>Câmbio</th>
-                    <th>Combustível</th>
-                    <th>Preço</th>
-                    <th>Quantidade</th>
-                    <th colspan="2">Ações</th>
+        </div>                                                                 <!-- define o conteúdo que será colocado no bloco -->
+        <div class='table-container'>                                                                 <!-- cria container para a tabela -->
+            <table class='table is-fullwidth is-striped is-hoverable table-luxo'>                                                                           <!-- cria tabela -->
+                <thead>                                                                       <!-- cabeçalho -->
+                    <tr>                                                                      <!-- cria linha -->
+                        <th>Id</th>                                                           <!-- representa um cabeçalho -->
+                        <th>Imagem</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Ano</th>
+                        <th>Cor</th>
+                        <th>Câmbio</th>
+                        <th>Combustível</th>
+                        <th>Preço</th>
+                        <th>Quantidade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for produto in produtos %}
+                <tr>
+                    <td>{{ produto.id }}</td>
+
+                    <td>
+                        {% if produto.imagem %}
+                            <img class='imagem-veiculo'
+                                src='{% url 'produto:imagem_produto' produto.pk %}'                    
+                                alt="{{ produto.produto }}"
+                                >
+                        {% else %}
+                            <i class='bi bi-car-front'></i>
+                            Sem imagem
+                        {% endif %}
+
+                    </td>
+                    <td class='marca-veiculo'>{{ produto.marca }}</td>
+                    <td>{{ produto.produto }}</td>
+                    <td>{{ produto.ano }}</td>                                            <!-- representa uma célula de dados -->
+                    <td>{{ produto.cor }}</td>
+                    <td>{{ produto.cambio }}</td>
+                    <td>{{ produto.combustivel }}</td>
+                    <td class='preco-tabela'>{{ produto.preco|floatformat:'2g' }}</td>
+                    <td>
+                        {% if produto.quantidade > 0 %}
+                            <span class='status-disponivel'>
+                                {{ produto.quantidade }} un.
+                            </span>
+                        {% else %}
+                            <span class='status-indisponivel'>
+                                Sem estoque
+                            </span>
+                        {% endif %}
+                    </td>
+
+        
+                    <td>
+                        <div class='is-flex' style='gap: 0.5rem;'>
+                            <a class='button button-outline is-small'
+                                href="{% url 'produto:update_produto' produto.id%}"
+                                title="Editar"
+                                aria-label="Editar">
+                                <i class='bi bi-pencil-fill'></i>
+                            </a>
+                            <a class='button button-outline is-small'
+                                href="{% url 'produto:delete_produto' produto.id%}"
+                                title="Excluir"
+                                aria-label="Excluir">
+                                <i class='bi bi-trash-fill'></i>
+                            </a>
+                        </div>
+                    </td>
                 </tr>
-            </thead>
-
-            <tbody>
-            {% for produto in produtos %}
-            <tr>
-                <th>{{ produto.id }}</th>
-
-                <td>
-                    {% if produto.imagem %}
-                        <img src='{% url 'produto:imagem_produto' produto.pk %}'                    
-                             alt="{{ produto.produto }}"
-                             width="120">
-                    {% else %}
-                        Sem imagem
-                    {% endif %}
-
-                </td>
-                <td>{{ produto.marca }}</td>
-                <td>{{ produto.produto }}</td>
-                <td>{{ produto.ano }}</td>                                            <!-- representa uma célula de dados -->
-                <td>{{ produto.cor }}</td>
-                <td>{{ produto.cambio }}</td>
-                <td>{{ produto.combustivel }}</td>
-                <td>{{ produto.preco|floatformat:2 }}</td>
-                <td>{{ produto.quantidade }}</td>
-                <td><a href="{% url 'produto:update_produto' produto.id%}">alterar</a></td>         <!-- link para alterar -->
-                <td><a href="{% url 'produto:delete_produto' produto.id%}">deletar</a></td>         <!-- link para deletar -->
-            </tr>
-        {% endfor %}
-            </tbody>
-        </table>
+            {% endfor %}
+                </tbody>
+            </table>
+        </div>
 {% endblock %}

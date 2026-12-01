@@ -1,36 +1,277 @@
 h1 {
-    color: green;
+    color: #C9A84C;
 }
 
 .texto {
-    color:  blueviolet;
+    color: #A3A3A3;
 }
 
-body{
-    font-family: Arial;
-    background:#f4f4f4;
+body {
+    font-family: Arial, sans-serif;
+    background: #0A0A0A;
+    color: #F5F5F5;
+    min-height: 100vh;
 }
 
-.container{
-    width:800px;
-    margin:auto;
-    background:white;
-    padding:20px;
-    border-radius:8px;
+.container {
+    margin: auto;
+    padding: 20px;
 }
 
-.form-control{
-    width:100%;
-    padding:10px;
-    border:1px solid #ccc;
-    border-radius:5px;
-    margin-bottom:10px;
+.form-control {
+    width: 100%;
+    padding: 10px;
+    background: #171717;
+    color: #F5F5F5;
+    border: 1px solid #333333;
+    border-radius: 5px;
+    margin-bottom: 10px;
 }
 
 .link {
     display: block;
     text-align: center;
     margin-top: 15px;
-    color: #007bff;
+    color: #C9A84C;
     text-decoration: none;
+}
+
+.link:hover {
+    color: #E5CB80;
+}
+
+.navbar-luxo {                                                              /* Navbar */
+    background-color: #171717;
+    border-bottom: 1px solid #C9A84C;
+    min-height: 75px;
+    padding: 0 30px;
+}
+
+.navbar-luxo .navbar-brand strong {
+    color: #C9A84C;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.navbar-luxo .navbar-item {
+    color: #F5F5F5;
+}
+
+.navbar-luxo a.navbar-item:hover {
+    background-color: transparent;
+    color: #C9A84C;
+}
+
+.navbar-luxo .navbar-menu {
+    background-color: #171717;
+}
+
+.navbar-luxo .navbar-burger {
+    color: #C9A84C;
+}
+
+.button-gold {                                  /* Botões */
+    background-color: #C9A84C;
+    color: #0A0A0A;
+    border: 1px solid #C9A84C;
+    font-weight: 600;
+}
+
+.button-gold:hover {
+    background-color: #E5CB80;
+    border-color: #E5CB80;
+    color: #0A0A0A;
+}
+
+.button-outline {
+    background-color: transparent;
+    color: #C9A84C;
+    border: 1px solid #C9A84C;
+}
+
+.button-outline:hover {
+    background-color: #C9A84C;
+    color: #0A0A0A;
+}
+
+
+.dashboard-title {                              /* Dashboard */
+    color: #C9A84C;
+    letter-spacing: 1px;
+}
+
+.card-indicador {
+    background-color: #171717;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.card-indicador:hover {
+    border-color: #C9A84C;
+    transform: translateY(-4px);
+}
+
+.card-indicador .heading {
+    color: #A3A3A3;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.card-indicador .title {
+    color: #C9A84C;
+    margin-top: 15px;
+}
+
+
+.card-veiculo {                             /* Cards dos veículos */
+    background-color: #171717;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.card-veiculo:hover {
+    border-color: #C9A84C;
+    transform: translateY(-5px);
+}
+
+.card-veiculo img {
+    object-fit: cover;
+}
+
+.card-veiculo .card-content {
+    color: #F5F5F5;
+}
+
+.card-veiculo .title {
+    color: #F5F5F5;
+}
+
+.card-veiculo .subtitle {
+    color: #A3A3A3;
+}
+
+.marca-veiculo {
+    color: #C9A84C;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.card-veiculo .preco-veiculo {
+    color: #C9A84C;
+}
+
+.status-disponivel {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: #4ADE80;
+    color: #FFFFFF;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.status-indisponivel {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: #F87171;
+    color: #FFFFFF;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.input.input-pesquisa {                           /* Barra de pesquisa */
+    background-color: #171717;
+    color: #F5F5F5;
+    border: 1px solid #333333;
+}
+
+.input-pesquisa::placeholder {
+    color: #A3A3A3;
+}
+
+.input-pesquisa:focus {
+    border-color: #C9A84C;
+    box-shadow: none;
+}
+
+
+.table.table-luxo {                                             /* Tabelas */
+    background-color: #171717;
+    color: #F5F5F5;
+}
+
+.table-luxo thead th {
+    background-color: #171717;
+    color: #C9A84C;
+    border-bottom: 1px solid #C9A84C;
+}
+
+.table-luxo tbody td {
+    color: #F5F5F5;
+    border-color: #333333;
+    vertical-align: middle;
+}
+
+.table.table-luxo.is-striped tbody tr:nth-child(even) {
+    background-color: #202020;
+}
+
+.table.table-luxo.is-hoverable tbody tr:hover {
+    background-color: #2A2A2A;
+}
+
+.table-luxo .imagem-veiculo {
+    width: 7.5rem;
+    height: 4.5rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    border: 1px solid #333333;
+}
+
+.table-luxo td {
+    vertical-align: middle;
+}
+
+.table-luxo .marca-veiculo {
+    color: #C9A84C;
+    font-weight: 600;
+}
+
+.table-luxo .preco-tabela {
+    color: #C9A84C;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table-luxo .status-disponivel,
+.table-luxo .status-indisponivel {
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+.table-container {
+    border-radius: 0.75rem;
+    border: 1px solid #333333;
+}
+
+.form-veiculo {
+    background-color: #171717;
+    border: 1px solid #333333;
+    border-radius: 0.75rem;
+    padding: 2rem;
+}
+
+.form-veiculo label {
+    display: block;
+    color: #C9A84C;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
 }

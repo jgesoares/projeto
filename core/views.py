@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from .forms import CadastroForm
 from django.contrib.auth import login
+from django.db.models import Q
 
 @login_required
 def index(request):                                                             #cria função index
@@ -18,6 +19,13 @@ def index(request):                                                             
     total_saidas = sum(s.quantidade for s in saidas)
     valor_estoque = sum(p.precoQuantidade() for p in produtos)
 
+    pesquisa = request.GET.get('pesquisa', '')                                   #obtém o valor do parâmetro de pesquisa da URL
+    if pesquisa:
+        produtos = produtos.filter(
+            Q(marca__icontains=pesquisa) | 
+            Q(produto__icontains=pesquisa)
+        )
+
 
     template_name = 'index.html'                                                #define qual arquivo HTML será exibido '...'
     context = {
@@ -27,6 +35,7 @@ def index(request):                                                             
         'total_entradas': total_entradas,
         'total_saidas': total_saidas,
         'valor_estoque': valor_estoque,
+        'pesquisa': pesquisa,
     }
     return render(request, template_name, context)                              #request: requisição recebida, template_name: o HTML que seá carregado, context: os dados que serão enviados ao HTML
 

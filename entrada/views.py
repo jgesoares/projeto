@@ -1,13 +1,20 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Entradas
 from .forms import EntradaForm
-from django.contrib.auth.decorators import login_required                                   
+from django.contrib.auth.decorators import login_required 
+from django.db.models import Q                                 
 
 @login_required
 def list_entrada(request):
     entradas = Entradas.objects.filter(produto__usuario=request.user)
+    pesquisa = request.GET.get('pesquisa', '')                                   #obtém o valor do parâmetro de pesquisa da URL
+    if pesquisa:
+        entradas = entradas.filter(
+            Q(produto__marca__icontains=pesquisa) | 
+            Q(produto__produto__icontains=pesquisa)
+        )
     template_name = 'list_entrada.html'
-    context = {'entradas': entradas,}
+    context = {'entradas': entradas, 'pesquisa': pesquisa}
     return render(request, template_name, context)
 
 @login_required

@@ -3,11 +3,23 @@
 {% block product %}
 
     <h1 class='title'>Saída de Produtos</h1>
+    <div class='is-flex is-align-items-center mb-5' style='gap: 1.25rem;'>
+        <form class='is-flex-grow-1' method='get' action='{% url "saida:list_saida" %}'>
+            <div class='field has-addons'>
+                <div class='control is-expanded'>
+                    <input class='input input-pesquisa' type='text' name='pesquisa' placeholder='Pesquisar por marca ou produto' value='{{ pesquisa }}'>
+                </div>
+                <div class='control'>
+                    <button class='button button-gold' type='submit'><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+        </form>
 
-    <a class='button is-primary mb-4'
-        href='{% url "saida:new_saida" %}'>
-        Nova Saida
-    </a>
+        <a class='button button-gold gap-3'
+            href='{% url "saida:new_saida" %}'>
+            Nova Saida
+        </a>
+    </div>    
 
     <table class='table is-fullwidth is-striped'>
         <thead>

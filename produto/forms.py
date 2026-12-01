@@ -21,7 +21,14 @@ class ProdutoForm(ModelForm):                       #cria um formulário chamado
             'imagem'
             ]    #define quais campos aparecerão no formulário
         widgets = {
-            'imagem':forms.FileInput()
+            'produto': forms.TextInput(attrs={'class': 'input', 'placeholder': 'Ex.: Corolla'}),
+            'marca': forms.TextInput(attrs={'class': 'input', 'placeholder': 'Ex.: Toyota'}),
+            'ano': forms.NumberInput(attrs={'class': 'input', 'placeholder': 'Ex.: 2026'}),
+            'cor': forms.Select(),
+            'cambio': forms.TextInput(attrs={'class': 'input', 'placeholder': 'Ex.: Automático'}),
+            'combustivel': forms.TextInput(attrs={'class': 'input', 'placeholder': 'Ex.: Gasolina'}),
+            'descricao': forms.Textarea(attrs={'class': 'textarea', 'rows': 4}),
+            'imagem': forms.FileInput(),
         }
 
 class CorForm(ModelForm):

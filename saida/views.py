@@ -2,13 +2,22 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .models import Saidas
 from .forms import SaidaForm
+from django.db.models import Q
 
 
 @login_required
 def list_saida(request):
     saidas = Saidas.objects.filter(produto__usuario=request.user)
+
+    pesquisa = request.GET.get('pesquisa', '')                                   #obtém o valor do parâmetro de pesquisa da URL
+    if pesquisa:
+        saidas = saidas.filter(
+            Q(produto__marca__icontains=pesquisa) | 
+            Q(produto__produto__icontains=pesquisa)
+        )
+
     template_name = 'list_saida.html'
-    context = {'saidas': saidas}
+    context = {'saidas': saidas, 'pesquisa': pesquisa}
 
     return render(request, template_name, context)
 
