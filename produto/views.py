@@ -7,15 +7,6 @@ from django.http import FileResponse, Http404
 from django.db.models import Q
 
 @login_required
-def list_produto(request):
-    produtos = Produtos.objects.filter(usuario=request.user)
-    template_name = 'list_produto.html'
-    context = {
-        'produtos': produtos,
-    }
-    return render(request, template_name, context)
-
-@login_required
 def new_produto(request):
     if request.method == 'POST':
         form = ProdutoForm(request.POST, request.FILES, usuario=request.user)
@@ -23,7 +14,7 @@ def new_produto(request):
             result = form.save(commit=False)
             result.usuario = request.user                                                       #verifica se os dados são válidos
             result.save()
-            return redirect('index')                                                  #redireciona para a rota chamada index
+            return redirect('produto:list_produto')                                                  #redireciona para a rota chamada index
     else:
         form = ProdutoForm(usuario=request.user)
 
@@ -41,10 +32,11 @@ def update_produto(request, pk):
         usuario=request.user
     )                                         #busca um produto específico pelo seu identificador (pk)
     if request.method == 'POST':
-      form = ProdutoForm(request.POST, request.FILES, instance=produto, usuario=request.user)                          #informa que o formulário deve atualizar aquele produto existente, em vez de criar outro
-      if form.is_valid():
-        form.save()
-        return redirect('index')
+        form = ProdutoForm(request.POST, request.FILES, instance=produto, usuario=request.user)  #informa que o formulário deve atualizar aquele produto existente, em vez de criar outro
+
+        if form.is_valid():
+            form.save()
+            return redirect('produto:list_produto')
     else:
         form = ProdutoForm(instance=produto, usuario=request.user)
 
@@ -52,6 +44,7 @@ def update_produto(request, pk):
     context = {
         'form': form,
         'pk': pk,
+        'produto': produto,
     }
     return render(request, template_name, context)
 
@@ -65,7 +58,7 @@ def delete_produto(request, pk):
     if request.method == 'POST':
         try:
             produto.delete()
-            return redirect('index')
+            return redirect('produto:list_produto')
         
         except ProtectedError:
             erro = 'Não é possível excluir. Existem movimentações vinculadas a este veículo.'

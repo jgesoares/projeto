@@ -2,10 +2,20 @@
 
 {% block product %}
 
-    <h1 class='title dashboard-title'>Cadastro de Veículos</h1>
+    <h1 class='title dashboard-title'>
+        {% if produto %}
+            Editar Produto
+        {% else %}
+            Cadastro de Veículos
+        {% endif %}
+    </h1>
 
     <p class='texto mb-5'>
-        Preencha os campos abaixo para cadastrar um novo veículo no estoque.
+        {% if produto %}
+        Atualize as informações do veículo cadastrado.
+        {% else %}
+            Preencha os campos abaixo para cadastrar um novo veículo no estoque.
+        {% endif %}
     </p>
 
     <form method="POST" enctype="multipart/form-data" class='form-veiculo'> <!-- os dados preenchidos serão enviados ao servidor junto com os arquivos -->
