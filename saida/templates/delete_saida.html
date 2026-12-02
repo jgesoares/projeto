@@ -1,28 +1,49 @@
 {% extends "base.html" %}
 
 {% block product %}
-    <h1 class=title>Excluir Saída</h1>
+    <section class='section'>
+        <div class='container'>
+            <div class='columns is-centered'>
+                <div class='column is-5'>
+                    <div class='box form-veiculo'>
 
-    <p class='mb-4'>
-        Deseja realmente excluir esta saída?
-    </p>
+                        <h1 class='title dashboard-title is-3'>
+                            Excluir Saída
+                        </h1>
 
-    <p>Produto: {{ saida.produto }}</p>
-    <p>Quantidade: {{ saida.quantidade }}</p>
+                        <p class='texto mb-4'>
+                            Deseja realmente excluir esta saída?
+                        </p>
 
-    <form method='post'>
-        {% csrf_token %}
+                        <p>Produto: {{ saida.produto }}</p>
+                        <p>Quantidade: {{ saida.quantidade }}</p>
 
-        <div class='buttons mt-4'>
+                        <p class='texto mt-4'>
+                            Ao excluir esta saída, a quantidade será devolvida ao estoque.
+                        </p>
 
-            <button type='submit' class='button is-danger'>
-                Excluir
-            </button>
+                        <form method='post'>
+                            {% csrf_token %}
 
-            <a class='button is-light'
-                href='{% url "saida:list_saida" %}'>
-                Cancelar
-            </a>
+                            <div class='is-flex is-justify-content-flex-end mt-5'
+                                style='gap: 1rem;'>
+
+                                <a class='button button-outline'
+                                    href='{% url "saida:list_saida" %}'>
+                                    Cancelar
+                                </a>
+
+                                <button type='submit' class='button button-exc'>
+                                    <i class='bi bi-trash-fill mr-2'></i>
+                                    Excluir
+                                </button>
+
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
         </div>
-    </form>
+    </section>
 {% endblock product %}

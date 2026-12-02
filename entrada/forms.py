@@ -21,7 +21,11 @@ class EntradaForm(ModelForm):
 
     preco = forms.FloatField(
         min_value=0,
-        widget=forms.NumberInput(attrs={'class': 'input'})
+        widget=forms.TextInput(attrs={
+            'class': 'input moeda',
+            'placeholder': 'R$ 0,00',
+            'inputmode': 'numeric'
+        })
     )
 
     class Meta:

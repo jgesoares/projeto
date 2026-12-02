@@ -74,8 +74,25 @@
 
         <div class='field'>
             <label>Imagem</label>
+
+            {% if produto.imagem %}
+                <div class='mb-4'>
+                    <p class='texto mb-2'>Imagem atual do veículo:</p>
+
+                    <img class='imagem-atual'
+                        src='{% url "produto:imagem_produto" produto.pk %}'
+                        alt='{{ produto.produto }}'>
+                </div>
+            {% endif %}
+
             {{ form.imagem }}
             {{ form.imagem.errors }}
+
+            {% if produto.imagem %}
+                <p class='texto mt-2'>
+                    Selecione um novo arquivo caso deseje substituir a imagem atual.
+                </p>
+            {% endif %}
         </div>
 
         {{ form.non_field_errors }} <!-- exibir os erros do objeto 'arquivo form' em html -->

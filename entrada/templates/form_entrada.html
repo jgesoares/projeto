@@ -1,18 +1,52 @@
 {% extends 'base.html' %}
-{% block product %}
-<p>Nova Entrada</p>
-<form method="POST">
-    {% csrf_token %}
 
-    {% for field in form %}
-        <div>
-            <label>
-                {{ field.label }}
-            </label>
-            {{ field }}
-            {{ field.errors }}
+{% block product %}
+    <div class='columns is-centered'>
+        <div class='column is-5'>
+            <div class='box form-veiculo'>
+                <h1 class='title dashboard-title'>
+                    {% if form.instance.pk %}
+                        Editar Entrada
+                    {% else %}
+                        Nova Entrada
+                    {% endif %}
+                </h1>
+
+                <form method='POST'>
+                    {% csrf_token %}
+
+                    <div class='field'>
+                        <label>Produto</label>
+                        <div class='select is-fullwidth'>
+                            {{ form.produto }}
+                        </div>
+                        {{ form.produto.errors }}
+                    </div>
+
+                    <div class='field'>
+                        <label>Preço</label>
+                        {{ form.preco }}
+                        {{ form.preco.errors }}
+                    </div>
+
+                    <div class='field'>
+                        <label>Quantidade</label>
+                        {{ form.quantidade }}
+                        {{ form.quantidade.errors }}
+                    </div>
+
+                    {{ form.non_field_errors }}
+
+                    <div class='is-flex is-justify-content-flex-end mt-5' style='gap: 1rem;'>
+                        <a class='button button-outline' href='{% url "entrada:list_entrada" %}'>
+                            Cancelar
+                        </a>
+                        <button type='submit' class='button button-gold'>
+                            Salvar
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
-{% endfor %}
-<button class="button is-primary" type="submit">salvar</button>
-</form>
+    </div>
 {% endblock %}

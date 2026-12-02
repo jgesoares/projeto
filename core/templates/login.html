@@ -6,47 +6,50 @@
 
 <div class="columns is-centered">
     <div class="column is-4">
-        <h1 class="title has-text-centered">Login</h1>
-        <form method="post">
-            {% csrf_token %}
+        <div class="box form-veiculo">
 
-            <div class="field">
-                <label class="label">Usuário</label>
+            <h1 class="title has-text-centered dashboard-title">Login</h1>
 
-                <div class="control">
-                    <input class="input" type="text" name="username" required>
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="field">
+                    <label class="label">Usuário</label>
+
+                    <div class="control">
+                        <input class="input" type="text" name="username" required>
+                    </div>
                 </div>
-            </div>
 
-            <div class="field">
-                <label class="label">Senha</label>
+                <div class="field">
+                    <label class="label">Senha</label>
 
-                <div class="control">
-                    <input class="input" type="password" name="password" required>
+                    <div class="control">
+                        <input class="input" type="password" name="password" required>
+                    </div>
                 </div>
-            </div>
 
-            {% if form.errors %}
-                <p class="has-text-danger">
-                    Usuário ou senha inválidos.
+                {% if form.errors %}
+                    <p class="has-text-danger">
+                        Usuário ou senha inválidos.
+                    </p>
+                {% endif %}
+
+                <div class="field mt-4">
+                    <div class="control">
+                        <button type="submit" class="button button-gold is-fullwidth">
+                            Entrar
+                        </button>
+                    </div>
+                </div>
+
+                <p class="has-text-centered mt-4">
+                    Ainda não possui uma conta?
+                    <a class="link" href="{% url 'cadastro' %}">Cadastre-se</a>
                 </p>
-            {% endif %}
 
-            <div class="field mt-4">
-                <div class="control">
-                    <button class="button button-gold is-fullwidth">
-                        Entrar
-                    </button>
-                </div>
-            </div>
-
-            <p class="has-text-centered mt-4">
-                Ainda não possui uma conta?
-                <a class="link" href="{% url 'cadastro' %}">Cadastre-se</a>
-            </p>
-
-        </form>
-
+            </form>
+        </div>
     </div>
 </div>
 

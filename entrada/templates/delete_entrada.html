@@ -1,31 +1,44 @@
 {% extends "base.html" %}
+
 {% block product %}
+    <div class='columns is-centered'>
+        <div class='column is-5'>
+            <div class='box form-veiculo'>
+                <h1 class='title dashboard-title is-3'>
+                    Excluir Entrada
+                </h1>
 
-<h1 class='title'>Excluir Entrada</h1>
+                {% if erro %}
+                    <div class='notification is-danger'>
+                        {{ erro }}
+                    </div>
+                {% endif %}
 
-{% if erro %}
-    <div class='notification is-danger'>
-        {{ erro }}
+                <p class='texto mb-4'>
+                    Deseja realmente excluir esta entrada?
+                </p>
+
+                <p>Produto: {{ entrada.produto }}</p>
+                <p>Quantidade: {{ entrada.quantidade }}</p>
+
+                <p class='texto mt-4'>
+                    Ao excluir esta entrada, a quantidade será retirada do estoque.
+                </p>
+
+                <form method='POST'>
+                    {% csrf_token %}
+
+                    <div class='is-flex is-justify-content-flex-end mt-5' style='gap: 1rem;'>
+                        <a class='button button-outline' href='{% url "entrada:list_entrada" %}'>
+                            Cancelar
+                        </a>
+                        <button type='submit' class='button button-exc'>
+                            <i class='bi bi-trash-fill mr-2'></i>
+                            Excluir
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-{% endif %}
-
-<p>Deseja realmente excluir esta entrada?</p>
-
-<p><strong>Produto:</strong> {{ entrada.produto }}</p>
-<p><strong>Quantidade:</strong> {{ entrada.quantidade }}</p>
-
-<form method="post">
-    {% csrf_token %}
-
-    <div class="buttons mt-4">
-        <button type="submit" class="button is-danger">
-            Excluir
-        </button>
-
-        <a href="{% url 'entrada:list_entrada' %}"
-           class="button is-light">
-            Cancelar
-        </a>
-    </div>
-</form>
 {% endblock product %}

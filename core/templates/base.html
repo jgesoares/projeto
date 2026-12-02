@@ -68,9 +68,10 @@
                             </form>
                         
                         {% else %}
+                             {% if request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'cadastro' %}
                             
-                            <a class="button button-gold" href="{% url 'login' %}">Entrar</a>
-                        
+                                <a class="button button-gold" href="{% url 'login' %}">Entrar</a>
+                             {% endif %}
                         {% endif %}
                     </div>
                 </div>

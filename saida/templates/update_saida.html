@@ -1,22 +1,59 @@
 {% extends "base.html" %}
 
 {% block product %}
-    <h1 class='title'>Editar Saída</h1>
+    <section class='section'>
+        <div class='container'>
+            <div class='columns is-centered'>
+                <div class='column is-5'>
+                    <div class='box form-veiculo'>
 
-    <form method='post'>
-        {% csrf_token %}
-        {{ form.as_p }}
+                        <h1 class='title dashboard-title'>Editar Saída</h1>
 
-        <div class='buttons mt-4'>
+                        <form method='post'>
+                            {% csrf_token %}
 
-            <button type='submit' class='button is-warning'>
-                Atualizar
-            </button>
-            <a class='button is-light'
-                href='{% url "saida:list_saida" %}'>
-                Cancelar
-            </a>
-    
+                            <div class='field'>
+                                <label>Produto</label>
+
+                                <div class='select is-fullwidth'>
+                                    {{ form.produto }}
+                                </div>
+
+                                {{ form.produto.errors }}
+                            </div>
+
+                            <div class='field'>
+                                <label>Preço</label>
+                                {{ form.preco }}
+                                {{ form.preco.errors }}
+                            </div>
+
+                            <div class='field'>
+                                <label>Quantidade</label>
+                                {{ form.quantidade }}
+                                {{ form.quantidade.errors }}
+                            </div>
+
+                            {{ form.non_field_errors }}
+
+                            <div class='is-flex is-justify-content-flex-end mt-5'
+                                style='gap: 1rem;'>
+
+                                <a class='button button-outline'
+                                    href='{% url "saida:list_saida" %}'>
+                                    Cancelar
+                                </a>
+
+                                <button type='submit' class='button button-gold'>
+                                    <i class='bi bi-check-lg mr-2'></i>
+                                    Atualizar
+                                </button>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
-    </form>
+    </section>
 {% endblock product %}

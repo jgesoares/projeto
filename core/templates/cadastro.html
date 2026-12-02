@@ -2,39 +2,37 @@
 
 {% block product %}
 
-<section class='section'>
-    <div class='container'>
-        <div class='columns is-centered'>
-            <div class='column is-5'>
-                <div class='box'>
+<div class='columns is-centered'>
+    <div class='column is-5'>
+        <div class='box form-veiculo'>
 
-                    <h1 class='title is-3'>Criar conta</h1>
+            <h1 class='title is-3 has-text-centered dashboard-title'>
+                Criar conta
+            </h1>
 
-                    <p class='subtitle is-6'>
-                        Cadastre-se no sistema de estoque.
-                    </p>
+            <p class='texto has-text-centered mb-5'>
+                Cadastre-se no sistema de estoque.
+            </p>
 
-                    <form method="POST">
-                        {% csrf_token %}
+            <form method="POST">
+                {% csrf_token %}
 
-                        {{ form.as_p }}
+                {{ form.as_p }}
 
-                        <button type='submit'
-                                class='button button-gold is-fullwidth mt-4'>
-                            Cadastrar
-                        </button>
+                <button type='submit'
+                    class='button button-gold is-fullwidth mt-4'>
+                    Cadastrar
+                </button>
 
-                    </form>
+            </form>
 
-                    <p class='has-text-centered mt-4'>
-                        Já possui uma conta?
-                        <a class="link" href="{% url 'login' %}">Entrar</a>
-                    </p>
+            <p class='has-text-centered mt-4'>
+                Já possui uma conta?
+                <a class='link' href="{% url 'login' %}">Entrar</a>
+            </p>
 
-                </div>
-            </div>
         </div>
     </div>
-</section>
+</div>
 
 {% endblock %}
